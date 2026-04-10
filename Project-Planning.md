@@ -44,4 +44,4 @@ Additional analysis will be run with TN Seq Analysis. Once genes are identified,
 
 ### Diagram of Timeline and Files
 
-<img width="3520" height="2000" alt="Genome Analysis E  faecim Schedule" src="https://github.com/user-attachments/assets/4eaeff9b-a692-4206-b5d9-356dff9b96a0" />
+<img width="3520" height="1000" alt="Genome Analysis E  faecim Schedule" src="https://github.com/user-attachments/assets/4eaeff9b-a692-4206-b5d9-356dff9b96a0" />
