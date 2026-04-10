@@ -9,13 +9,22 @@ Additional analysis will be run with TN Seq Analysis. Once genes are identified,
 ## Run RNA Seq Against Assembled Genome for Differential Expression Analysis Between Rich Medium and Heat Inactivated Serum
 
 1. Week 13/04: Read Preprocessing, Quality, Genome Assembly and Evaluation
+- Run fastqc on non-trimmed read data
+- Clean and Trim PacBio fastqs, Illuminated paired reads, and Nanopore Trimmomatic
+- Run fastqc on trimmed read data
+- Spades Genome Assembly on Short + Long Reads (Illumina + the PacBio shenanigans)
+- MUMmerploy
 2. Week 20/04: Annotation & Alignment
+- Prokka, annotate the resulting genome assembly
+- BWA for alignment of both paired end reads and single end reads with RNA seq
 3. Week 27/04: Differential Expression
+- Htseq on aligned paired and aligned single end reads
 
 
 ## Run TN Seq Analysis To Identify Essential Genes & Run Deepsite Binding Site Prediction with Virtual Screening to Identify Drug Targets 
 
 1. Week 04/05: Alignment of TN Seq data
+- 
 2. Week 11/05: Identify Gene Products
 3. Week 18/05: Deepsite Prediction of Binding Sites
 
