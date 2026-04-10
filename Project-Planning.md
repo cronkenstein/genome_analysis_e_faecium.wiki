@@ -24,7 +24,7 @@ Additional analysis will be run with TN Seq Analysis. Once genes are identified,
 ## Run TN Seq Analysis To Identify Essential Genes & Run Deepsite Binding Site Prediction with Virtual Screening to Identify Drug Targets (Extra Analyses)
 
 1. Week 04/05: Alignment of TN Seq data
-- Align TN Seq reads to the genome using Bowtie2
+- Align TN Seq reads to the genome using BWA
 - Identify important transposons based on counts in IGV
 - Htseq for counts, lower expression indicates knockout of essential
 2. Week 11/05: Identify Gene Products
