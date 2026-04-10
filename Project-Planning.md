@@ -12,7 +12,7 @@ Additional analysis will be run with TN Seq Analysis. Once genes are identified,
 - Run fastqc on non-trimmed read data
 - Clean and Trim PacBio fastqs, Illuminated paired reads, and Nanopore Trimmomatic
 - Run fastqc on trimmed read data
-- Spades Genome Assembly on Short + Long Reads (Illumina + the PacBio shenanigans)
+- Spades Genome Assembly on Short + Long Reads (Illumina + PacBio)
 - MUMmerploy
 2. Week 20/04: Annotation & Alignment
 - Prokka, annotate the resulting genome assembly
