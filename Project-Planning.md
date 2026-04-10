@@ -31,6 +31,9 @@ Additional analysis will be run with TN Seq Analysis. Once genes are identified,
 - BLAST sequences against the DB to identify amino acid sequences for proteins, using BLASTX
 - Check if the amino acid sequence or protein structure is known in PDB
 - If the protein structure is not known, run amino acid sequence through alphafold2 to predict the protein structure of products
+- Chai-1 (MSA-ind)
+- AF3 (MSA-dep)
+
 3. Week 18/05: Deepsite Prediction of Binding Sites
 - PDB files from the proteins are used in Deepsite to predict binding sites.
 - Produces an isosurface representing the possible binding sites for the protein suggesting most likely drug targets
