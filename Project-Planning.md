@@ -24,7 +24,14 @@ Additional analysis will be run with TN Seq Analysis. Once genes are identified,
 ## Run TN Seq Analysis To Identify Essential Genes & Run Deepsite Binding Site Prediction with Virtual Screening to Identify Drug Targets 
 
 1. Week 04/05: Alignment of TN Seq data
-- 
+- Align TN Seq reads to the genome using Bowtie2
+- Identify important transposons based on counts in IGV
 2. Week 11/05: Identify Gene Products
+- BLAST sequences against the DB to identify amino acid sequences for proteins, using BLASTX
+- Check if the amino acid sequence or protein structure is known in PDB
+- If the protein structure is not known, run amino acid sequence through alphafold2 to predict the protein structure of products
 3. Week 18/05: Deepsite Prediction of Binding Sites
+- PDB files from the proteins are used in Deepsite to predict binding sites.
+- Produces an isosurface representing the possible binding sites for the protein suggesting most likely drug targets
+- If time still exists run virtual screening on most likely binding site from the isosurface
 
