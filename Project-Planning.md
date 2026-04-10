@@ -40,3 +40,8 @@ Additional analysis will be run with TN Seq Analysis. Once genes are identified,
 - Produces an isosurface representing the possible binding sites for the protein suggesting most likely drug targets
 - If time still exists run virtual screening on most likely binding site from the isosurface
 
+
+
+### Diagram of Timeline and Files
+
+<img width="3520" height="3174" alt="Genome Analysis E  faecim Schedule" src="https://github.com/user-attachments/assets/4eaeff9b-a692-4206-b5d9-356dff9b96a0" />
