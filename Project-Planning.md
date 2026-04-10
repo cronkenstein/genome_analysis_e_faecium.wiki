@@ -21,11 +21,12 @@ Additional analysis will be run with TN Seq Analysis. Once genes are identified,
 - Htseq on aligned paired and aligned single end reads
 
 
-## Run TN Seq Analysis To Identify Essential Genes & Run Deepsite Binding Site Prediction with Virtual Screening to Identify Drug Targets 
+## Run TN Seq Analysis To Identify Essential Genes & Run Deepsite Binding Site Prediction with Virtual Screening to Identify Drug Targets (Extra Analyses)
 
 1. Week 04/05: Alignment of TN Seq data
 - Align TN Seq reads to the genome using Bowtie2
 - Identify important transposons based on counts in IGV
+- Htseq for counts, lower expression indicates knockout of essential
 2. Week 11/05: Identify Gene Products
 - BLAST sequences against the DB to identify amino acid sequences for proteins, using BLASTX
 - Check if the amino acid sequence or protein structure is known in PDB
