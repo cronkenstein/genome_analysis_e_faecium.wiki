@@ -19,6 +19,7 @@ Additional analysis will be run with TN Seq Analysis. Once genes are identified,
 - BWA for alignment of both paired end reads and single end reads with RNA seq
 3. Week 27/04: Differential Expression
 - Htseq on aligned paired and aligned single end reads
+- Deseq2 to measure variance-mean dependence in counted reads
 
 
 ## Run TN Seq Analysis To Identify Essential Genes & Run Deepsite Binding Site Prediction with Virtual Screening to Identify Drug Targets (Extra Analyses)
