@@ -14,9 +14,9 @@ For results, see [Genome Assembly Results](#genome-assembly-results)
 
 For results, see [Genome Annotation Results](#genome-annotation-results)
 
-### Quality & Trimming
+### Quality and Trimming
 
-For results, see [Quality & Trimming Results](#quality-&-trimming-results)
+For results, see [Quality and Trimming Results](#quality-and-trimming-results)
 
 ### RNAseq Alignment
 
@@ -38,7 +38,7 @@ For results, see [Gene Expression Analysis](#gene-expression-analysis)
 
 ### Genome Annotation Results
 
-### Quality & Trimming Results
+### Quality and Trimming Results
 
 ### RNAseq Alignment Results
 
