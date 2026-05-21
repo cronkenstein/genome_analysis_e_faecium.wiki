@@ -35,7 +35,7 @@ For results, see [Gene Expression Analysis](#gene-expression-analysis)
 ### Genome Assembly Results
 
 * Mention use of spades as well, with dataset.yml and point to the additional analyses page
-[Spades Hybrid Assembly](#additional-analyses#hybrid-genome-assembly)
+[Spades Hybrid Assembly](#additional-analysss#hybrid-genome-assembly)
 
 ### Genome Annotation Results
 
