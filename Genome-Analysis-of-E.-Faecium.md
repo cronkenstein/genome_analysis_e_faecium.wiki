@@ -34,8 +34,6 @@ For both runs I specified the `genomeSize` as `3.2m` or 3.2 million base pairs i
 
 Hybrid assembly was also run using the **illumina** short reads to hopefully increase accuracy and confidence of contigs from both **pacbio** and **nanopore**. Running this assembly with `spades` turned out to be unfavourable however. More details on this can be found in [Spades Hybrid Assembly](Additional-Analysis#hybrid-genome-assembly-with-spades).
 
-For results, see [Genome Assembly Results](#genome-assembly-results)
-
 ### Assembly Evaluation
 
 To better understand the resulting assemblies and which one to choose for further analysis, `QUAST`, or **Quality ASssessment Tool**, was used. `QUAST` allows us to see various metrics, from the number of contigs, misassembles, indels, contig lengths, genome fraction, etc. `QUAST` was run on both `canu` assemblies as well as the `Spades` hybrid assemblies.
@@ -66,8 +64,6 @@ sed -i '3220,$d' prokka/PROKKA_05202026.gff
 # ^^^ The above sed command will delete everything including line 3220 and below. This was done lazily by finding out what line the FASTA sequence begins
 ```
 
-
-For results, see [Genome Annotation Results](#genome-annotation-results)
 
 ### Synteny Comparison
 
@@ -131,8 +127,6 @@ Now that we have our alignments in SAM format, we need to go through ordering, i
 samtools sort $sample -o $SNIC_TMP/single_bam/$name.bam
 samtools index $SNIC_TMP/single_bam/$name.bam
 ```
-
-For results, see [RNAseq Alignment Results](#rnaseq-alignment-results)
 
 ### Gene Expression Counts
 
@@ -202,20 +196,11 @@ For results, see [Gene Expression Analysis](#gene-expression-analysis)
 
 # Results
 
-### Genome Assembly Results
-
-* Mention use of spades as well, with dataset.yml and point to the additional analyses page
-[Spades Hybrid Assembly](Additional-Analysis#hybrid-genome-assembly-with-spades)
-
 ### Assembly Evaluation Results
-
-### Genome Annotation Results
 
 ### Synteny Comparison Results
 
 ### Quality and Trimming Results
-
-### RNAseq Alignment Results
 
 ### Gene Expression Counts Results
 
