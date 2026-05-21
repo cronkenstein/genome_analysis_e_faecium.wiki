@@ -38,6 +38,15 @@ For results, see [Genome Assembly Results](#genome-assembly-results)
 
 ### Assembly Evaluation
 
+To better understand the resulting assemblies and which one to choose for further analysis, `QUAST`, or **Quality ASssessment Tool**, was used. `QUAST` allows us to see various metrics, from the number of contigs, misassembles, indels, contig lengths, genome fraction, etc. `QUAST` was run on both `canu` assemblies as well as the `Spades` hybrid assemblies.
+
+```
+# Run this same quast command for nanopore and the spades hybrid assemblies. The below command example runs it on our canu_pac assembly
+
+quast -r $SNIC_TMP/reference/GCF_003071425.1_ASM307142v1_genomic.fna -o $SNIC_TMP/pac_quast ./canu_pac/pac_e_faecium.contigs.fasta 
+```
+
+For the set of scripts that was run on each genome assembly in parallel, check out [the quest dir](https://github.com/cronkenstein/genome_analysis_e_faecium/tree/main/analyses/quast)
 
 For results, see [Assembly Evaluation Results](#assembly-evaluation-results)
 
