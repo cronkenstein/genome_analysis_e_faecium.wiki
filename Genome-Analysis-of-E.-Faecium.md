@@ -71,6 +71,22 @@ For results, see [Genome Annotation Results](#genome-annotation-results)
 
 ### Synteny Comparison
 
+Synteny is the co-localization of genetic loci across organisms. We want to check the synteny of our *E. faecium* as compared with another assembly. This was done with the use of the `mummer` tool, and subsequently visualised with `mummerplot`.
+
+Before getting started, a genome to compare against needs to be chosen. This genome should be from the same species, *E. faecium*. This was pulled from NCBI, using the assembly: [GCF_003071425.1_ASM307142v1_genomic.fna](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_003071425.1/).
+
+`mummer` can be used to run a comparison between two genomes, aligning them against one another and can then help show the synteny between the two organisms.
+
+With the assembly chosen, we run `mummer` and `mummerplot`:
+```
+# Run mummer
+mummer -b -c $SNIC_TMP/reference/GCF_003071425.1_ASM307142v1_genomic.fna $SNIC_TMP/canu_pac/pac_e_faecium.contigs.fasta > $SNIC_TMP/mummer_canu/faecium.mums
+# Visualise using mummer's mummer plot
+mummerplot -R $SNIC_TMP/reference/GCF_003071425.1_ASM307142v1_genomic.fna -Q $SNIC_TMP/canu_pac/pac_e_faecium.contigs.fasta --png --prefix=faecium $SNIC_TMP/mummer_canu/faecium.mums
+# Use gnu plot to generate additional scripts and files for other tools if necessary
+gnuplot $SNIC_TMP/mummer_canu/faecium.gp
+```
+
 For results, see [Synteny Comparison Results](#synteny-comparison-results)
 
 ### Quality and Trimming
