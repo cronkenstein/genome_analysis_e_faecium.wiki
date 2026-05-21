@@ -61,6 +61,26 @@ For results, see [Genome Annotation Results](#genome-annotation-results)
 
 ### Quality and Trimming
 
+Before we can get started with alignment, we need to make sure to trim our RNAseq reads, removing the adapters that are in the reads as well as any really low quality reads. The ends of **illumina** reads tend to drop off as a result of signal noise, so we want to make sure to remove those as we cannot be confident in that data. `trimmomatic` is our tool of choice and will help us remove the adapters and low quality reads.
+
+A standard tool for checking the quality of reads is `fastqc`. `fastqc` was run prior and post the trimming of our **illumina** RNAseq reads. This was done to show how our read's qualities changed and if our reads are acceptable to move forward with.
+
+```
+# For every rich media and serum read, run fastqc
+
+fastqc $seq -o $SNIC_TMP/trimmed/pre/bh
+
+# For every rich media and serum read, run trimmomatic
+
+trimmomatic PE $seq "${SNIC_TMP}/serum/rna_seq/${name}_2.fastq.gz" "${SNIC_TMP}/trimmed/serum/${name}_1_paired.fastq.gz" "${SNIC_TMP}/tr
+
+# Run fastqc on the resulting trimmed paired and single reads
+
+fastqc $seq -o $SNIC_TMP/trimmed/post/serum
+```
+
+For the actual script that goes through this process see: [`trimmo.sh`](https://github.com/cronkenstein/genome_analysis_e_faecium/blob/main/analyses/trimmo/trimmo.sh)
+
 For results, see [Quality and Trimming Results](#quality-and-trimming-results)
 
 ### RNAseq Alignment
