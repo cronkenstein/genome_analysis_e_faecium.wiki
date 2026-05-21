@@ -39,6 +39,7 @@ For results, see [Genome Assembly Results](#genome-assembly-results)
 ### Assembly Evaluation
 
 
+For results, see [Assembly Evaluation Results](#assembly-evaluation-results)
 
 ### Genome Annotation
 
@@ -58,6 +59,10 @@ sed -i '3220,$d' prokka/PROKKA_05202026.gff
 
 
 For results, see [Genome Annotation Results](#genome-annotation-results)
+
+### Synteny Comparison
+
+For results, see [Synteny Comparison Results](#synteny-comparison-results)
 
 ### Quality and Trimming
 
@@ -102,7 +107,11 @@ For results, see [Gene Expression Analysis](#gene-expression-analysis)
 * Mention use of spades as well, with dataset.yml and point to the additional analyses page
 [Spades Hybrid Assembly](Additional-Analysis#hybrid-genome-assembly-with-spades)
 
+### Assembly Evaluation Results
+
 ### Genome Annotation Results
+
+### Synteny Comparison Results
 
 ### Quality and Trimming Results
 
