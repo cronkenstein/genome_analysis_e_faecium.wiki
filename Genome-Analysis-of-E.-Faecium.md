@@ -115,6 +115,23 @@ For results, see [Quality and Trimming Results](#quality-and-trimming-results)
 
 ### RNAseq Alignment
 
+Because we were already provided with properly trimmed RNAseqs, those were used instead of the ones generated with `trimmomatic`. There are paired and single, rich media (`bh`) and human serum (`serum`) sequences that we want to align against our assembled pacbio based genome. To do this a script to iterate over all of our reads and organise the resulting alignments each into separate directories according to their medium and read type was written. The tool of choice was `bwamem2`. This is the most up to date and performant version of `bwa`.
+
+Below is a snippet showing the command used for the alignments. The entire batch script can be found [here](https://github.com/cronkenstein/genome_analysis_e_faecium/tree/main/analyses/bwa).
+
+```
+# Run the bra-mem2 aligner
+bwa-mem2 mem indexed $file > $SNIC_TMP/rna_single_aligned/$name.sam
+```
+
+Now that we have our alignments in SAM format, we need to go through ordering, indexing, and compressing the alignments so that they are easier and more efficient to manage by subsequent steps. This was done using `SAMTOOLS` and below is an example of the two `SAMTOOLS` commands run. The entire batch scripts can be found [here](https://github.com/cronkenstein/genome_analysis_e_faecium/tree/main/analyses/samtools).
+
+```
+# For every SAM file that we generated with bwa, we need to index and compress
+samtools sort $sample -o $SNIC_TMP/single_bam/$name.bam
+samtools index $SNIC_TMP/single_bam/$name.bam
+```
+
 For results, see [RNAseq Alignment Results](#rnaseq-alignment-results)
 
 ### Gene Expression Counts
