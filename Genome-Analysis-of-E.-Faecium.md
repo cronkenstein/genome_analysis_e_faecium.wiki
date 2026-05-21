@@ -198,6 +198,246 @@ For results, see [Gene Expression Analysis](#gene-expression-analysis)
 
 ### Assembly Evaluation Results
 
+`QUAST` provided a good set of metrics to peer over which helped determine which assembly would be best to go with. An ideal genome assembly has few contigs, and those contig lengths are long. This means we want a small L50 value but as much of genome fraction as possible.
+
+##### Canu Assembly Using Nanopore
+| Assembly | nano_e_faecium.contigs |
+| --- | --- |
+| # contigs (>= 0 bp) | 44 |
+| # contigs (>= 1000 bp) | 44 |
+| # contigs (>= 5000 bp) | 32 |
+| # contigs (>= 10000 bp) | 14 |
+| # contigs (>= 25000 bp) | 0 |
+| # contigs (>= 50000 bp) | 0 |
+| Total length (>= 0 bp) | 367099 |
+| Total length (>= 1000 bp) | 367099 |
+| Total length (>= 5000 bp) | 323235 |
+| Total length (>= 10000 bp) | 187820 |
+| Total length (>= 25000 bp) | 0 |
+| Total length (>= 50000 bp) | 0 |
+| # contigs | 44 |
+| Largest contig | 23096 |
+| Total length | 367099 |
+| Reference length | 3149315 |
+| GC (%) | 38.86 |
+| Reference GC (%) | 37.78 |
+| N50 | 10074 |
+| NG50 | - |
+| N90 | 4658 |
+| NG90 | - |
+| auN | 10591.0 |
+| auNG | 1234.5 |
+| L50 | 14 |
+| LG50 | - |
+| L90 | 34 |
+| LG90 | - |
+| # misassemblies | 5 |
+| # misassembled contigs | 4 |
+| Misassembled contigs length | 50183 |
+| # local misassemblies | 0 |
+| # scaffold gap ext. mis. | 0 |
+| # scaffold gap loc. mis. | 0 |
+| # unaligned mis. contigs | 2 |
+| # unaligned contigs | 17 + 10 part |
+| Unaligned length | 145722 |
+| Genome fraction (%) | 7.301 |
+| Duplication ratio | 0.962 |
+| # N's per 100 kbp | 0.00 |
+| # mismatches per 100 kbp | 408.75 |
+| # indels per 100 kbp | 2967.04 |
+| Largest alignment | 23093 |
+| Total aligned length | 221163 |
+| NA50 | 5643 |
+| NGA50 | - |
+| NA90 | - |
+| NGA90 | - |
+| auNA | 6412.9 |
+| auNGA | 747.5 |
+| LA50 | 18 |
+| LGA50 | - |
+| LA90 | - |
+| LGA90 | - |
+
+The Nanopore assembly was already known before running `canu` to be garbage as the coverage was awful and to complete the assembly the threshold had to be set to `1`. The `QUAST` run shows us that indeed, this assembly is completely unusable. A genome fraction of less than 10% is not anything of value and should be tossed straight into the bin.
+
+##### Canu Assembly Using Pacbio
+| Assembly | pac_e_faecium.contigs |
+| --- | --- |
+| # contigs (>= 0 bp) | 10 |
+| # contigs (>= 1000 bp) | 10 |
+| # contigs (>= 5000 bp) | 10 |
+| # contigs (>= 10000 bp) | 9 |
+| # contigs (>= 25000 bp) | 4 |
+| # contigs (>= 50000 bp) | 2 |
+| Total length (>= 0 bp) | 3155800 |
+| Total length (>= 1000 bp) | 3155800 |
+| Total length (>= 5000 bp) | 3155800 |
+| Total length (>= 10000 bp) | 3148758 |
+| Total length (>= 25000 bp) | 3062597 |
+| Total length (>= 50000 bp) | 2993705 |
+| # contigs | 10 |
+| Largest contig | 2775136 |
+| Total length | 3155800 |
+| Reference length | 3149315 |
+| GC (%) | 37.79 |
+| Reference GC (%) | 37.78 |
+| N50 | 2775136 |
+| NG50 | 2775136 |
+| N90 | 218569 |
+| NG90 | 218569 |
+| auN | 2456808.1 |
+| auNG | 2461867.1 |
+| L50 | 1 |
+| LG50 | 1 |
+| L90 | 2 |
+| LG90 | 2 |
+| # misassemblies | 229 |
+| # misassembled contigs | 6 |
+| Misassembled contigs length | 3092347 |
+| # local misassemblies | 18 |
+| # scaffold gap ext. mis. | 0 |
+| # scaffold gap loc. mis. | 0 |
+| # unaligned mis. contigs | 1 |
+| # unaligned contigs | 3 + 7 part |
+| Unaligned length | 429106 |
+| Genome fraction (%) | 82.657 |
+| Duplication ratio | 1.047 |
+| # N's per 100 kbp | 0.00 |
+| # mismatches per 100 kbp | 321.92 |
+| # indels per 100 kbp | 20.69 |
+| Largest alignment | 156913 |
+| Total aligned length | 2726429 |
+| NA50 | 28535 |
+| NGA50 | 28535 |
+| NA90 | - |
+| NGA90 | - |
+| auNA | 45405.2 |
+| auNGA | 45498.7 |
+| LA50 | 26 |
+| LGA50 | 26 |
+| LA90 | - |
+| LGA90 | - |
+
+The **PacBio** assembly is significantly better and reaches 82% genome fraction with only 10 contigs. Additionally, the L50 is incredibly low at 1 contig! This means that 1 of the contigs covers over 50% of the genome. The L90 is also good with 2 contigs covering over 90%. These are the kind of contigs we are looking for.
+
+##### Spades Hybrid Assembly with Nanopore and Illumina
+| Assembly | contigs |
+| --- | --- |
+| # contigs (>= 0 bp) | 564 |
+| # contigs (>= 1000 bp) | 89 |
+| # contigs (>= 5000 bp) | 72 |
+| # contigs (>= 10000 bp) | 64 |
+| # contigs (>= 25000 bp) | 38 |
+| # contigs (>= 50000 bp) | 21 |
+| Total length (>= 0 bp) | 3087610 |
+| Total length (>= 1000 bp) | 3041725 |
+| Total length (>= 5000 bp) | 2995215 |
+| Total length (>= 10000 bp) | 2936973 |
+| Total length (>= 25000 bp) | 2519185 |
+| Total length (>= 50000 bp) | 1974432 |
+| # contigs | 93 |
+| Largest contig | 194235 |
+| Total length | 3044983 |
+| Reference length | 3149315 |
+| GC (%) | 37.65 |
+| Reference GC (%) | 37.78 |
+| N50 | 64214 |
+| NG50 | 64214 |
+| N90 | 15610 |
+| NG90 | 14096 |
+| auN | 84299.8 |
+| auNG | 81507.1 |
+| L50 | 14 |
+| LG50 | 14 |
+| L90 | 50 |
+| LG90 | 56 |
+| # misassemblies | 171 |
+| # misassembled contigs | 43 |
+| Misassembled contigs length | 2267036 |
+| # local misassemblies | 11 |
+| # scaffold gap ext. mis. | 0 |
+| # scaffold gap loc. mis. | 0 |
+| # unaligned mis. contigs | 4 |
+| # unaligned contigs | 7 + 32 part |
+| Unaligned length | 427936 |
+| Genome fraction (%) | 81.380 |
+| Duplication ratio | 1.019 |
+| # N's per 100 kbp | 0.00 |
+| # mismatches per 100 kbp | 307.83 |
+| # indels per 100 kbp | 11.90 |
+| Largest alignment | 118223 |
+| Total aligned length | 2612837 |
+| NA50 | 20136 |
+| NGA50 | 18110 |
+| NA90 | - |
+| NGA90 | - |
+| auNA | 29287.6 |
+| auNGA | 28317.4 |
+| LA50 | 40 |
+| LGA50 | 43 |
+| LA90 | - |
+| LGA90 | - |
+
+##### Spades Hybrid Assembly with Pacbio and Illumina
+| Assembly | contigs |
+| --- | --- |
+| # contigs (>= 0 bp) | 564 |
+| # contigs (>= 1000 bp) | 90 |
+| # contigs (>= 5000 bp) | 75 |
+| # contigs (>= 10000 bp) | 66 |
+| # contigs (>= 25000 bp) | 41 |
+| # contigs (>= 50000 bp) | 21 |
+| Total length (>= 0 bp) | 3087720 |
+| Total length (>= 1000 bp) | 3043074 |
+| Total length (>= 5000 bp) | 3007468 |
+| Total length (>= 10000 bp) | 2938874 |
+| Total length (>= 25000 bp) | 2530442 |
+| Total length (>= 50000 bp) | 1840381 |
+| # contigs | 92 |
+| Largest contig | 165191 |
+| Total length | 3044802 |
+| Reference length | 3149315 |
+| GC (%) | 37.67 |
+| Reference GC (%) | 37.78 |
+| N50 | 58686 |
+| NG50 | 58283 |
+| N90 | 16262 |
+| NG90 | 14199 |
+| auN | 71722.9 |
+| auNG | 69342.7 |
+| L50 | 16 |
+| LG50 | 17 |
+| L90 | 52 |
+| LG90 | 58 |
+| # misassemblies | 162 |
+| # misassembled contigs | 44 |
+| Misassembled contigs length | 2096814 |
+| # local misassemblies | 11 |
+| # scaffold gap ext. mis. | 0 |
+| # scaffold gap loc. mis. | 0 |
+| # unaligned mis. contigs | 3 |
+| # unaligned contigs | 6 + 29 part |
+| Unaligned length | 438640 |
+| Genome fraction (%) | 81.024 |
+| Duplication ratio | 1.020 |
+| # N's per 100 kbp | 0.00 |
+| # mismatches per 100 kbp | 305.18 |
+| # indels per 100 kbp | 11.83 |
+| Largest alignment | 91196 |
+| Total aligned length | 2603694 |
+| NA50 | 18437 |
+| NGA50 | 17573 |
+| NA90 | - |
+| NGA90 | - |
+| auNA | 26673.7 |
+| auNGA | 25788.5 |
+| LA50 | 42 |
+| LGA50 | 45 |
+| LA90 | - |
+| LGA90 | - |
+
+Both of the `Spades` assemblies produce about 81% genome fraction but suffer from tons of small contigs. This assembly is not preferable to the number of contigs that our `canu` **pacbio** assembly provided. The `Spades` assembly could have probably benefited from cleaning out contigs under a particular length. `Spades` is known to produce contigs that are below 1000 base pairs in length but this can produce a lot of "noise" to our assembly. Instead of running post processing on the `Spades` assemblies the `canu` **pacbio** assembly was used for further analysis.
+
 ### Synteny Comparison Results
 
 ### Quality and Trimming Results
