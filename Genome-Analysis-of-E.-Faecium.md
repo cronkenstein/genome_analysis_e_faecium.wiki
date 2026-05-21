@@ -29,13 +29,33 @@ canu -d /proj/uppmax2026-1-61/nobackup/work/acronk/canu_pac/new_run -p Efacium g
 For both runs I specified the `genomeSize` as `3.2m` or 3.2 million base pairs in size knowing that *E. faecium* has a genome size around 2.7-2.8. This should provide enough wiggle room to be a "good" estimate of our genom size. 
 
 **OF IMPORTANT NOTE**
+
 **nanopore** had to be run with an unacceptable `stopOnLowCoverage` threshold value of `1`. This is due to the poor coverage that the assembly ran into and just so that the tool could finish I set this threshold to an unrealistic value. This assembly is thrown out as it is garbage.
 
 Hybrid assembly was also run using the **illumina** short reads to hopefully increase accuracy and confidence of contigs from both **pacbio** and **nanopore**. Running this assembly with `spades` turned out to be unfavourable however. More details on this can be found in [Spades Hybrid Assembly](Additional-Analysis#hybrid-genome-assembly-with-spades).
 
 For results, see [Genome Assembly Results](#genome-assembly-results)
 
+### Assembly Evaluation
+
+
+
 ### Genome Annotation
+
+`prokka` is a genome annotator that is built to be efficient in annotating prokaryote genomes. Having taken the **pacbio** `contigs.fasta` due to its superior contiguous count and quality, we run `prokka` on the assembly. This produces several different files, however the files of interest that we will use further downstream are the `.fna` and `.gff` files. The `.fna` is a fasta file that contains the annotations. `.gff` is a GFF3 file that contains the annotations and Fasta sequence. 
+
+```
+prokka $SNIC_TMP/canu_pac/pac_e_faecium.contigs.fasta
+
+# This produces a bunch of annotated files we can use. But we only care about the .fna and .gff file
+
+# One issue with the .gff file is the inclusion of the FASTA sequence below the gene annotations. Although GFF3 allows such behaviour, most tools are not built to parse this data, and will fail. We need to pull out that FASTA sequence.
+
+sed -i '3220,$d' prokka/PROKKA_05202026.gff
+
+# ^^^ The above sed command will delete everything including line 3220 and below. This was done lazily by finding out what line the FASTA sequence begins
+```
+
 
 For results, see [Genome Annotation Results](#genome-annotation-results)
 
