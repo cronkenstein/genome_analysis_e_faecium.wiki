@@ -4,7 +4,7 @@
 
 # Methods
 
-The project follows a general flow as outlined in the [Project Plan](Project-Plan). The following describes each method and the steps taken, as well as summarisation of scripts run using the UPPMAX HPC at Uppsala University.
+The project follows a general flow as outlined in the [Project Plan](Project-Planning). The following describes each method and the steps taken, as well as summarisation of scripts run using the UPPMAX HPC at Uppsala University.
 
 ### Genome Assembly
 
