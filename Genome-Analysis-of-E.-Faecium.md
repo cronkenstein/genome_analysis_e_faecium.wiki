@@ -136,9 +136,67 @@ For results, see [RNAseq Alignment Results](#rnaseq-alignment-results)
 
 ### Gene Expression Counts
 
+As the project moves onto Differential Gene Expression Analysis, it needs counts of all the features that are known about our alignments. We can count up all these features using `htseq-count`. `htseq-count` is a command line tool that provides a common functionality of the `htseq` package for counting up features in alignments. To run this tool, we need to provide several flags. Below is an example command run for our counting:
+
+```
+# Run htseq-count on one of our alignment bams
+# -f specifies the file type as a BAM
+# -t specifies the feature column value to use, in our case this is CDS which stands for Coding DNA Sequence
+# -I tells htseq-count which column contains the IDs
+# -m is the mode to handle overlapping reads. We use UNION which means that if a read overlaps with more than one feature it is marked as ambiguous
+htseq-count -f bam -t CDS -i ID -m union $SNIC_TMP/paired_aligns/$name.bam $SNIC_TMP/annotated_assembly/PROKKA_05202026.gff -o $SNIC_TMP/paired_counts/$name.bam > $SNIC_TMP/paired_counts/$name.counts
+```
+
+For the entire of the scripting check it out [here](https://github.com/cronkenstein/genome_analysis_e_faecium/tree/main/analyses/htseq)
+
 For results, see [Gene Expression Counts Results](#gene-expression-counts-results)
 
 ### Gene Expression Analysis
+
+The final step in our analysis of *E. faecium* is to run Gene Differential Expression Analysis. Previously, `htseq` was run to produce count files that we can now use to run statistics using `deseq2` to determine what genes are upregulated, down regulated, and the significance of the expression changes between the rich medium and human serum strains. The following are the steps taken to produce a volcano plot and heat map of the different expression levels in our strains using **R** scripts.
+
+First we need to convert our counts into a data frame that `deseq2` can use. We do this with the built in `DESeqDataSetFromHTSeqCount` object.
+```
+sampleNames <- grep("trim",list.files(directory),value=TRUE)
+serumSampleFiles <- grep("trim",list.files(serumSampleFileDir),value=TRUE)
+bhSampleTable <- data.frame(sampleName = sampleNames,
+                          fileName = sampleNames,
+                          condition = "bh")
+serumSampleTable <- data.frame(sampleName = serumSampleFiles, 
+                               fileName = serumSampleFiles,
+                               condition = "serum")
+sampleTable <- rbind(bhSampleTable, serumSampleTable)
+sampleTable$condition <- factor(sampleTable$condition)
+ddsHTSeq <- DESeqDataSetFromHTSeqCount(sampleTable = sampleTable,
+                                       directory = all_dir,
+                                       design= ~ condition)
+```
+
+To be extra careful, lets make sure that our baseline is our rich medium:
+```
+ddsHTSeq$condition <- relevel(ddsHTSeq$condition, ref = "bh")
+```
+
+Now we can generate our final `dds` table and `result` object:
+```
+dds <- DESeq(ddsHTSeq)
+result <- results(dds)
+```
+
+Now we want to normalise our values in `dds`
+```
+# normalize
+dds.norm <-  estimateSizeFactors(ddsHTSeq)
+sizeFactors(dds.norm)
+```
+
+With the setup complete, we can run our plots.
+
+The volcano plot was made setting any `padj` values that are practically zero to a significance value of 350, setting a limit to how significant features can be. These are visualised as purple in the resulting plot. 
+
+For the heat map we specify the top 1000 expressed features and normalise their values. 
+
+For the full script, check it out [here](https://github.com/cronkenstein/genome_analysis_e_faecium/blob/main/analyses/deseq/deseq_genome_analysis.R).
 
 For results, see [Gene Expression Analysis](#gene-expression-analysis)
 
