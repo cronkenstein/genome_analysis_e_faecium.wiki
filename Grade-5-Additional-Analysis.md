@@ -1,5 +1,7 @@
 # Additional Analysis of E. Faecium Genome
 
+**BELOW ARE ANSWERS TO GRADE 5 EXTRA ANALYSES**
+
 ## Hybrid Genome Assembly with Spades
 
 In an attempt to follow similar genome assembly as Zhang et al, `Spades` was used in conjunction with the **pacbio**, **nanopore** and **illumina** reads. *Spades* hybrid assembly can take in a `dataset.yaml` file, which was used to help distinguish the **illumination** short reads being supplied vs the long reads from the other sequencers. The goal is to combine the benefits of both worlds, where the accuracy of the bases provided by the short **illumina** reads will support overlaps of the long reads from either **pacbio** or **nanopore**.
