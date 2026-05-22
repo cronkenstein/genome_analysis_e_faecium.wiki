@@ -4,7 +4,10 @@ In 2017 Zhang et al. wanted to determine what genes made E745 Vancomycin Resista
 
 The following is a project plan to run a similar RNA seq differential analysis and TN seq analysis as the original paper. First RNA seq will be run to determine what gene expression differences can be noted between the two mediums. Comparisons to the original paper's results will be made, with additional remarks on read quality, depth, mapping, read counts, annotation, and assembly evaluation. 
 
-Additional analysis will be run with TN Seq Analysis. Once genes are identified, products of gene expression will be reported if known, otherwise they will be predicted using alpha fold to feed in an amino acid sequence from BLAST'd sequence. Additionally, Deepsite will be used to identify likely targetable binding sites for gene products.
+**EDIT**
+Due to a lack of time the TNSeq analysis was scrapped and instead Antibiotic Resistance was determined. Additionally as a part of the assembly analysis, both `canu` and `Spades` were used.
+
+~~Additional analysis will be run with TN Seq Analysis. Once genes are identified, products of gene expression will be reported if known, otherwise they will be predicted using alpha fold to feed in an amino acid sequence from BLAST'd sequence. Additionally, Deepsite will be used to identify likely targetable binding sites for gene products.~~
 
 ## Run RNA Seq Against Assembled Genome for Differential Expression Analysis Between Rich Medium and Heat Inactivated Serum
 
