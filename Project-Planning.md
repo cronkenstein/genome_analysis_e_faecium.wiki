@@ -44,7 +44,34 @@ Due to a lack of time the TNSeq analysis was scrapped and instead Antibiotic Res
 ~~- Produces an isosurface representing the possible binding sites for the protein suggesting most likely drug targets~~
 ~~- If time still exists run virtual screening on most likely binding site from the isosurface~~
 
+### Storage and File Management
 
+Every analysis run will follow the following pattern:
+
+- `genome_analysis` directory is home to all `SBATCH` scripts and their corresponding directories
+- Each analysis will, as a part of `SBATCH`, copy over reference and input files into `$SNIC_TMP` for processing
+- Upon analysis completion, copy all output files to `no_backup` GORILLA storage for further analysis or evaluation
+
+An example of the file flow is shown below:
+```
+cd genome_analysis
+----> mkdir prokka
+----------> cd ./prokka
+------------------> vim prokka.sh
+------------------------> SBATCH prokka.sh
+|
+|
+|
+cp -r $GENOME_ANALYSIS_INPUTS $SNIC_TMP/workdir
+----------> cd $SNIC_TMP
+-------------------> prokka <flags_and_args>
+-------------------------> cp -r $SNIC_TMP/workdir/results $NO_BACKUP_GORILLA/results
+|
+|
+|
+tar czvf results.tar.gz $NO_BACKUP_GORILLA/results
+```
+The tar files are then `scp`'d and the outputs pulled for further analysis with R scripting locally.
 
 ### Diagram of Timeline and Files
 
