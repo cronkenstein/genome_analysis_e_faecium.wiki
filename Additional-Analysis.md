@@ -16,6 +16,8 @@ As *E. faecium* E754 is known to be vancomycin resistant, it could be useful to 
 
 To determine this the **pacbio** contig fasta, `pac_e_faecium.contigs.fasta`, was fed to the ResFinder tool provided by: https://genepi.food.dtu.dk/job/resfinder
 
+The results is BLAST'ing of the sequence against the ResFinder database.
+
 Below is the phenotable produced by `ResFinder`:
 
 
@@ -134,10 +136,5 @@ maduramicin	ionophores	No resistance	0
 ***
 
 Based on the generated phenotable, E754 is sensitive to 79 different antibiotics and resistant to 12.  
+This gives many possible candidates of antibiotics to target. However, if *E. faecium* had mutations in the QRDR, the Quinolone Resistant Domain Region, with substitutions to Asp87-Asn, Asp87-Tyr or Ser83-Phe in gyrA it would be likely that the *E. faecium* strain would be resistant to nalidixic acid and ciprofloxacin. If parC was affected, this would also cause resistance to ciprofloxacin as well as several other antibiotics including any fluoroquinolone based antibiotics. parC and gyrA mutations tend to occur together. 
 
-1.
-How many antibiotics is the strain predicted to be resistant to? And sensitive?
-2.
-Which mutation in the gene gyrA confers resistance to nalidixic acid and ciprofloxacin? And in the gene parC?
-3.
-Which mapping method uses ResFinder?
