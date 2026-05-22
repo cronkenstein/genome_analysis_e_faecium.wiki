@@ -1,3 +1,5 @@
+**BELOW ARE ANSWERS TO GRADE 4 QUESTIONS**
+
 ## Reads Quality Control
 
 In general, the quality of the data is relatively high (other than the Nanopore). Even our long reads, **pacbio** reads are of high quality and run in the green above 28 phred scores. 
