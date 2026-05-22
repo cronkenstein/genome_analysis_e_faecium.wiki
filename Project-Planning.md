@@ -5,43 +5,44 @@ In 2017 Zhang et al. wanted to determine what genes made E745 Vancomycin Resista
 The following is a project plan to run a similar RNA seq differential analysis and TN seq analysis as the original paper. First RNA seq will be run to determine what gene expression differences can be noted between the two mediums. Comparisons to the original paper's results will be made, with additional remarks on read quality, depth, mapping, read counts, annotation, and assembly evaluation. 
 
 **EDIT**
+
 Due to a lack of time the TNSeq analysis was scrapped and instead Antibiotic Resistance was determined. Additionally as a part of the assembly analysis, both `canu` and `Spades` were used.
 
 ~~Additional analysis will be run with TN Seq Analysis. Once genes are identified, products of gene expression will be reported if known, otherwise they will be predicted using alpha fold to feed in an amino acid sequence from BLAST'd sequence. Additionally, Deepsite will be used to identify likely targetable binding sites for gene products.~~
 
 ## Run RNA Seq Against Assembled Genome for Differential Expression Analysis Between Rich Medium and Heat Inactivated Serum
 
-1. Week 13/04: Read Preprocessing, Quality, Genome Assembly and Evaluation
+1. Week 13/04: Genome Assembly and Evaluation
 - Run fastqc on non-trimmed read data
 - Clean and Trim PacBio fastqs, Illuminated paired reads, and Nanopore Trimmomatic
 - Run fastqc on trimmed read data
 - Spades Genome Assembly on Short + Long Reads (Illumina + PacBio)
 - Quast
-2. Week 20/04: Annotation & Alignment
+2. Week 04/05: Annotation & Alignment
 - Prokka, annotate the resulting genome assembly
 - BWA for alignment of both paired end reads and single end reads with RNA seq
-3. Week 27/04: Differential Expression
+3. Week 11/05: Differential Expression
 - Htseq on aligned paired and aligned single end reads
 - Deseq2 to measure variance-mean dependence in counted reads
 
 
-## Run TN Seq Analysis To Identify Essential Genes & Run Deepsite Binding Site Prediction with Virtual Screening to Identify Drug Targets (Extra Analyses)
+~~Run TN Seq Analysis To Identify Essential Genes & Run Deepsite Binding Site Prediction with Virtual Screening to Identify Drug Targets (Extra Analyses)~~
 
-1. Week 04/05: Alignment of TN Seq data
-- Align TN Seq reads to the genome using BWA
-- Identify important transposons based on counts in IGV
-- Htseq for counts, lower expression indicates knockout of essential
-2. Week 11/05: Identify Gene Products
-- BLAST sequences against the DB to identify amino acid sequences for proteins, using BLASTX
-- Check if the amino acid sequence or protein structure is known in PDB
-- If the protein structure is not known, run amino acid sequence through alphafold2 to predict the protein structure of products
-- Chai-1 (MSA-ind)
-- AF3 (MSA-dep)
+~~1. Week 04/05: Alignment of TN Seq data~~
+~~- Align TN Seq reads to the genome using BWA~~
+~~- Identify important transposons based on counts in IGV~~
+~~- Htseq for counts, lower expression indicates knockout of essential~~
+~~2. Week 11/05: Identify Gene Products~~
+~~- BLAST sequences against the DB to identify amino acid sequences for proteins, using BLASTX~~
+~~- Check if the amino acid sequence or protein structure is known in PDB~~
+~~- If the protein structure is not known, run amino acid sequence through alphafold2 to predict the protein structure of products~~
+~~- Chai-1 (MSA-ind)~~
+~~- AF3 (MSA-dep~~)
 
-3. Week 18/05: Deepsite Prediction of Binding Sites
-- PDB files from the proteins are used in Deepsite to predict binding sites.
-- Produces an isosurface representing the possible binding sites for the protein suggesting most likely drug targets
-- If time still exists run virtual screening on most likely binding site from the isosurface
+~~3. Week 18/05: Deepsite Prediction of Binding Sites~~
+~~- PDB files from the proteins are used in Deepsite to predict binding sites.~~
+~~- Produces an isosurface representing the possible binding sites for the protein suggesting most likely drug targets~~
+~~- If time still exists run virtual screening on most likely binding site from the isosurface~~
 
 
 
