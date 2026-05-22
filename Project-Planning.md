@@ -26,23 +26,6 @@ Due to a lack of time the TNSeq analysis was scrapped and instead Antibiotic Res
 - Run `Trimmomatic` and `fastqc` on RNAseq reads and evaluate the change in quality pre and post trimming
 - Run `ResFinder` on the **pacbio** genome assembly and determine which antibiotics that E754 *E. faecium* is sensitive to and resistant to
 
-~~Run TN Seq Analysis To Identify Essential Genes & Run Deepsite Binding Site Prediction with Virtual Screening to Identify Drug Targets (Extra Analyses)~~
-
-~~1. Week 04/05: Alignment of TN Seq data~~
-~~- Align TN Seq reads to the genome using BWA~~
-~~- Identify important transposons based on counts in IGV~~
-~~- Htseq for counts, lower expression indicates knockout of essential~~
-~~2. Week 11/05: Identify Gene Products~~
-~~- BLAST sequences against the DB to identify amino acid sequences for proteins, using BLASTX~~
-~~- Check if the amino acid sequence or protein structure is known in PDB~~
-~~- If the protein structure is not known, run amino acid sequence through alphafold2 to predict the protein structure of products~~
-~~- Chai-1 (MSA-ind)~~
-~~- AF3 (MSA-dep~~)
-
-~~3. Week 18/05: Deepsite Prediction of Binding Sites~~
-~~- PDB files from the proteins are used in Deepsite to predict binding sites.~~
-~~- Produces an isosurface representing the possible binding sites for the protein suggesting most likely drug targets~~
-~~- If time still exists run virtual screening on most likely binding site from the isosurface~~
 
 ### Storage and File Management
 
@@ -80,3 +63,22 @@ The tar files are then `scp`'d and the outputs pulled for further analysis with 
 
 #### Below is the original plan that was modified due to running into assembly issues late and time constraints:
 <img width="3520" height="600" alt="Genome Analysis E  faecim Schedule" src="https://github.com/user-attachments/assets/4eaeff9b-a692-4206-b5d9-356dff9b96a0" />
+
+~~Run TN Seq Analysis To Identify Essential Genes & Run Deepsite Binding Site Prediction with Virtual Screening to Identify Drug Targets (Extra Analyses)~~
+
+~~1. Week 04/05: Alignment of TN Seq data~~
+~~- Align TN Seq reads to the genome using BWA~~
+~~- Identify important transposons based on counts in IGV~~
+~~- Htseq for counts, lower expression indicates knockout of essential~~
+~~2. Week 11/05: Identify Gene Products~~
+~~- BLAST sequences against the DB to identify amino acid sequences for proteins, using BLASTX~~
+~~- Check if the amino acid sequence or protein structure is known in PDB~~
+~~- If the protein structure is not known, run amino acid sequence through alphafold2 to predict the protein structure of products~~
+~~- Chai-1 (MSA-ind)~~
+~~- AF3 (MSA-dep~~)
+
+~~3. Week 18/05: Deepsite Prediction of Binding Sites~~
+~~- PDB files from the proteins are used in Deepsite to predict binding sites.~~
+~~- Produces an isosurface representing the possible binding sites for the protein suggesting most likely drug targets~~
+~~- If time still exists run virtual screening on most likely binding site from the isosurface~~
+
