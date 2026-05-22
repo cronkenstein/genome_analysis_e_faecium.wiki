@@ -440,8 +440,35 @@ Both of the `Spades` assemblies produce about 81% genome fraction but suffer fro
 
 ### Synteny Comparison Results
 
+
+![Synteny of PacBio Canu Assembly and NCBI Genome of E. Faecium](https://github.com/cronkenstein/genome_analysis_e_faecium/blob/main/results/canu_pac/mummer/final_faecium.png)
+
+
+
 ### Quality and Trimming Results
+
+###### Pre Trimming Rich Media
+
+![Pre Trimming Rich Media](https://github.com/cronkenstein/genome_analysis_e_faecium/blob/main/results/trimmed/quality/pre/bh/ERR1797972_1_fastqc/Images/per_base_quality.png)
+
+
+###### Pre Trimming Serum
+
+![Pre Trimming Serum](https://github.com/cronkenstein/genome_analysis_e_faecium/blob/main/results/trimmed/quality/pre/serum/ERR1797969_1_fastqc/Images/per_base_quality.png)
+
+###### Post Trimming Rich Media
+
+![Post Trimming Rich Media](https://github.com/cronkenstein/genome_analysis_e_faecium/blob/main/results/trimmed/quality/post/bh/ERR1797972_1_paired_fastqc/Images/per_base_quality.png)
+
+
+###### Post Trimming Serum
+
+![Post Trimming Serum](https://github.com/cronkenstein/genome_analysis_e_faecium/blob/main/results/trimmed/quality/post/serum/ERR1797969_1_paired_fastqc/Images/per_base_quality.png)
+
+
 
 ### Gene Expression Counts Results
 
 ### Gene Expression Analysis Results
+
+
