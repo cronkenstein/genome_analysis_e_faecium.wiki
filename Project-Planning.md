@@ -13,18 +13,18 @@ Due to a lack of time the TNSeq analysis was scrapped and instead Antibiotic Res
 ## Run RNA Seq Against Assembled Genome for Differential Expression Analysis Between Rich Medium and Heat Inactivated Serum
 
 1. Week 13/04: Genome Assembly and Evaluation
-- Run fastqc on non-trimmed read data
-- Clean and Trim PacBio fastqs, Illuminated paired reads, and Nanopore Trimmomatic
-- Run fastqc on trimmed read data
-- Spades Genome Assembly on Short + Long Reads (Illumina + PacBio)
-- Quast
+- `canu` on **pacbio** and **nanopore** long reads for genome assembly
+- Spades Genome Assembly on Short + Long Reads (Illumina + PacBio) as well as with **nanopore** hybrid assembly
+- `QUAST` run for genome evaluation of the resulting genome assemblies
 2. Week 04/05: Annotation & Alignment
 - Prokka, annotate the resulting genome assembly
 - BWA for alignment of both paired end reads and single end reads with RNA seq
 3. Week 11/05: Differential Expression
 - Htseq on aligned paired and aligned single end reads
 - Deseq2 to measure variance-mean dependence in counted reads
-
+4. Week 18/05: Trimming & Quality, Antibiotic Resistance Potential
+- Run `Trimmomatic` and `fastqc` on RNAseq reads and evaluate the change in quality pre and post trimming
+- Run ResFinder on the **pacbio** genome assembly and determine which antibiotics that E754 *E. faecium* is sensitive to and resistant to
 
 ~~Run TN Seq Analysis To Identify Essential Genes & Run Deepsite Binding Site Prediction with Virtual Screening to Identify Drug Targets (Extra Analyses)~~
 
