@@ -1,6 +1,6 @@
 # Introduction
 
-*Enterococcus faecium* is a commensal bacterium that has been found to take advantage of immunocompromised patients. Once *E. faecium* enters the bloodstream from the gut it can cause sepsis and becomes a highly problematic pathogen. To better understand what allows the bacterium to thrive in the bloodstream, Zhang et. al sequenced the genome of *E. faecium* and the RNA sequence of the bacterium in rich media & human serum. This project follows the study conducted in 2017 and compares the results found using similar methods with up-to-date tooling as well as some additional analysis to see if a genome assembly through the use of Spades provides a better assembly and checking antibiotic resistance potential in *E. faecium*. 
+*Enterococcus faecium* is a commensal bacterium that has been found to take advantage of immunocompromised patients. Once *E. faecium* enters the bloodstream from the gut it can cause sepsis and becomes a highly problematic pathogen. To better understand what allows the bacterium to thrive in the bloodstream, Zhang et. al sequenced the genome of *E. faecium*, E745, a strain that is vancomycin resistant, and the RNA sequence of that cultured strain in rich media & human serum. This project follows the study conducted in 2017 and compares the results found using similar methods with up-to-date tooling as well as some additional analysis to see if a genome assembly through the use of Spades provides a better assembly and checking antibiotic resistance potential in *E. faecium*. 
 
 # Methods
 
@@ -318,7 +318,7 @@ The Nanopore assembly was already known before running `canu` to be garbage as t
 | LA90 | - |
 | LGA90 | - |
 
-The **PacBio** assembly is significantly better and reaches 82% genome fraction with only 10 contigs. Additionally, the L50 is incredibly low at 1 contig! This means that 1 of the contigs covers over 50% of the genome. The L90 is also good with 2 contigs covering over 90%. These are the kind of contigs we are looking for.
+The **PacBio** assembly is significantly better and reaches 82% genome fraction with only 10 contigs. Additionally, the L50 is incredibly low at 1 contig! This means that 1 of the contigs covers over 50% of the genome. The L90 is also good with 2 contigs covering over 90%. These are the kind of contigs we are looking for. Something to note however is the NGA. This is incredibly low as compared to our NG50: 28535 vs 2775136. This may suggest we have a decent assembly, but major structural change in our genome.
 
 ##### Spades Hybrid Assembly with Nanopore and Illumina
 | Assembly | contigs |
@@ -440,9 +440,11 @@ Both of the `Spades` assemblies produce about 81% genome fraction but suffer fro
 
 ### Synteny Comparison Results
 
-
 ![Synteny of PacBio Canu Assembly and NCBI Genome of E. Faecium](https://github.com/cronkenstein/genome_analysis_e_faecium/blob/main/results/canu_pac/mummer/final_faecium.png)
 
+The `mummerplot` run shows what was suspected based on the `QUAST` result of the **pacbio** assembly, contiguous completeness but major structural changes from the reference. There are two diagonals in purple that show alignment to the reference but they are discontinuous. Additionally we have one major blue diagonal that is showing an inversion to the reference. These suggest major structural changes from the genome reference in NCBI for *E. faecium* which should not necessarily be unexpected as strains of *E. faecium* are known to rapidly adapt to their environments through major chromosomal changes such as inversions. The contiguousness and relative cleanliness of the diagonals suggest high synteny but broken collinearity due to the massive structural changes.
+
+These observations align with the fact that we have a specific strain that the researchers had collected from a rectal swab of a patient, E745, which is vancomycin resistant. This strain should show major changes from the genome reference.
 
 
 ### Quality and Trimming Results
@@ -456,6 +458,8 @@ Both of the `Spades` assemblies produce about 81% genome fraction but suffer fro
 
 ![Pre Trimming Serum](https://github.com/cronkenstein/genome_analysis_e_faecium/blob/main/results/trimmed/quality/pre/serum/ERR1797969_1_fastqc/Images/per_base_quality.png)
 
+In general, the fastqc runs show that our base qualities from the **illumina** reads are high. There is a slight drop off as you would expect with **illumina** reads but it isn't all that significant. Trimming will likely make the ends of the reads even better in quality.
+
 ###### Post Trimming Rich Media
 
 ![Post Trimming Rich Media](https://github.com/cronkenstein/genome_analysis_e_faecium/blob/main/results/trimmed/quality/post/bh/ERR1797972_1_paired_fastqc/Images/per_base_quality.png)
@@ -465,10 +469,26 @@ Both of the `Spades` assemblies produce about 81% genome fraction but suffer fro
 
 ![Post Trimming Serum](https://github.com/cronkenstein/genome_analysis_e_faecium/blob/main/results/trimmed/quality/post/serum/ERR1797969_1_paired_fastqc/Images/per_base_quality.png)
 
+Compared to the pre trimmed reads, the results show a general improvement towards the end of the reads, sitting about 34 on the phred score compared to greater variance in the pre trimmed reads.
 
-
-### Gene Expression Counts Results
 
 ### Gene Expression Analysis Results
 
+Running `deseq` on the count data produced by `htseq-count` showed that the serum based strain of *E. faecium* has significant expression differences from the rich medium strain. 
 
+##### Deseq Volcano Plot
+
+![Deseq Volcano Plot](https://github.com/cronkenstein/genome_analysis_e_faecium/blob/main/results/deseq/deseq_volcano.png)
+
+The volcano plot emphasises how different the expression levels of many of the genes are between the two strains. Not only are the p-values incredibly low for many genes, the fold factors are high too which show that the factors driving the changes in regulation are major. The differences are not simply by chance but some factor that is different between the two strains is causing a major difference in expression. This we can likely attribute to the difference in medium for the strains.
+
+##### Deseq Heatmap
+
+![Deseq Heatmap](https://github.com/cronkenstein/genome_analysis_e_faecium/blob/main/results/deseq/deseq_heatmap.png)
+
+The heat map displays the top 1000 significant genes between the two strains. The heat map helps visualise a very clear distinction between the two strains, genes that are important in the survival of the human serum strain are up regulated while they are generally down regulated in the rich media strain, and then vice-versa for the genes that are down regulated in the human serum strain. 
+
+
+## Some Thoughts
+
+Overall, both the synteny analysis and the gene expression analysis show the plasticity of the bacterial genome, in particular, that of *E. faecium*. The strain that Zhang et al collected is structurally different from reference genomes on it's own, and under differing environmental conditions has significantly different gene expression to allow it to better survive, much to the detriment of immunocompromised patients. Further analysis on possible targets for upregulated genes could be of interest, and it is likely that the TNseq data would prove useful for providing additional drug targets.
