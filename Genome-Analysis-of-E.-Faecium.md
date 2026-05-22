@@ -44,7 +44,7 @@ To better understand the resulting assemblies and which one to choose for furthe
 quast -r $SNIC_TMP/reference/GCF_003071425.1_ASM307142v1_genomic.fna -o $SNIC_TMP/pac_quast ./canu_pac/pac_e_faecium.contigs.fasta 
 ```
 
-For the set of scripts that was run on each genome assembly in parallel, check out [the quest dir](https://github.com/cronkenstein/genome_analysis_e_faecium/tree/main/analyses/quast)
+For the set of scripts that was run on each genome assembly in parallel, check out [the quast dir](https://github.com/cronkenstein/genome_analysis_e_faecium/tree/main/analyses/quast)
 
 For results, see [Assembly Evaluation Results](#assembly-evaluation-results)
 
