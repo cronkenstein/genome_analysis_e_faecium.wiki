@@ -32,7 +32,7 @@ For both runs I specified the `genomeSize` as `3.2m` or 3.2 million base pairs i
 
 **nanopore** had to be run with an unacceptable `stopOnLowCoverage` threshold value of `1`. This is due to the poor coverage that the assembly ran into and just so that the tool could finish I set this threshold to an unrealistic value. This assembly is thrown out as it is garbage.
 
-Hybrid assembly was also run using the **illumina** short reads to hopefully increase accuracy and confidence of contigs from both **pacbio** and **nanopore**. Running this assembly with `spades` turned out to be unfavourable however. More details on this can be found in [Spades Hybrid Assembly](Additional-Analysis#hybrid-genome-assembly-with-spades).
+Hybrid assembly was also run using the **illumina** short reads to hopefully increase accuracy and confidence of contigs from both **pacbio** and **nanopore**. Running this assembly with `spades` turned out to be unfavourable however. More details on this can be found in [Spades Hybrid Assembly](Grade-5-Additional-Analysis#hybrid-genome-assembly-with-spades).
 
 ### Assembly Evaluation
 
