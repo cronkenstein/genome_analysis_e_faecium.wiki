@@ -1,6 +1,6 @@
 # Vancomycin Resistant Enterococcus faecim Analysis Plan
 
-In 2017 Zhang et al. wanted to determine what genes made E745 Vancomycin Resistant Enterococcus faecim prevalent in blood infections of immunosuppressed patients. To do this they ran RNA sequencing differential analysis and a TN Sequencing analysis to determine the difference in gene expression between rich medium and human serum and then identify which genes are particularly important for E. faecim in growing in human blood.
+In 2017 Zhang et al. wanted to determine what genes made E745 Vancomycin Resistant Enterococcus faecim prevalent in blood infections of immunosuppressed patients. To do this they ran RNA sequencing differential analysis and a TN Sequencing analysis to determine the difference in gene expression between rich medium and human serum and then identify which genes are particularly important for *E. faecim* in growing in human blood.
 
 The following is a project plan to run a similar RNA seq differential analysis and TN seq analysis as the original paper. First RNA seq will be run to determine what gene expression differences can be noted between the two mediums. Comparisons to the original paper's results will be made, with additional remarks on read quality, depth, mapping, read counts, annotation, and assembly evaluation. 
 
@@ -17,14 +17,14 @@ Due to a lack of time the TNSeq analysis was scrapped and instead Antibiotic Res
 - Spades Genome Assembly on Short + Long Reads (Illumina + PacBio) as well as with **nanopore** hybrid assembly
 - `QUAST` run for genome evaluation of the resulting genome assemblies
 2. Week 04/05: Annotation & Alignment
-- Prokka, annotate the resulting genome assembly
-- BWA for alignment of both paired end reads and single end reads with RNA seq
+- `prokka`, annotate the resulting genome assembly
+- `BWA` for alignment of both paired end reads and single end reads with RNA seq
 3. Week 11/05: Differential Expression
-- Htseq on aligned paired and aligned single end reads
-- Deseq2 to measure variance-mean dependence in counted reads
+- `Htseq` on aligned paired and aligned single end reads
+- `Deseq2` to measure variance-mean dependence in counted reads
 4. Week 18/05: Trimming & Quality, Antibiotic Resistance Potential
 - Run `Trimmomatic` and `fastqc` on RNAseq reads and evaluate the change in quality pre and post trimming
-- Run ResFinder on the **pacbio** genome assembly and determine which antibiotics that E754 *E. faecium* is sensitive to and resistant to
+- Run `ResFinder` on the **pacbio** genome assembly and determine which antibiotics that E754 *E. faecium* is sensitive to and resistant to
 
 ~~Run TN Seq Analysis To Identify Essential Genes & Run Deepsite Binding Site Prediction with Virtual Screening to Identify Drug Targets (Extra Analyses)~~
 
