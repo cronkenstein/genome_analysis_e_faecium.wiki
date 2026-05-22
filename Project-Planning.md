@@ -62,6 +62,9 @@ The tar files are then `scp`'d and the outputs pulled for further analysis with 
 
 Head on over to the [main analysis page](Genome-Analysis-of-E.-Faecium#introduction)!
 
+***
+
+
 #### Below is the original plan that was modified due to running into assembly issues late and time constraints:
 <img width="3520" height="600" alt="Genome Analysis E  faecim Schedule" src="https://github.com/user-attachments/assets/4eaeff9b-a692-4206-b5d9-356dff9b96a0" />
 
