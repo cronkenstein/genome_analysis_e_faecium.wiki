@@ -12,7 +12,9 @@ For reference of the actual `QUAST` reports on the hybrid assemblies, see [table
 
 ## Antibiotic Resistance Potential
 
-As *E. faecium* E754 is known to be vancomycin resistant, it could be useful to also investigate if the strain is resistant to any other antibiotics. To determine this the **pacbio** contig fasta, `pac_e_faecium.contigs.fasta`, was fed to the ResFinder tool provided by: https://genepi.food.dtu.dk/job/resfinder
+As *E. faecium* E754 is known to be vancomycin resistant, it could be useful to also investigate if the strain is resistant to any other antibiotics. Because this strain is commensal and tends to infect immunosuppressed individuals, it is critical to make sure a proper treatment is made to avoid sepsis and further complications. Resistant strains can easily overwhelm patients and hospitals so it is critical to treat the strain correctly as soon as possible.
+
+To determine this the **pacbio** contig fasta, `pac_e_faecium.contigs.fasta`, was fed to the ResFinder tool provided by: https://genepi.food.dtu.dk/job/resfinder
 
 Below is the phenotable produced by `ResFinder`:
 
@@ -131,6 +133,7 @@ maduramicin	ionophores	No resistance	0
 
 ***
 
+Based on the generated phenotable, E754 is sensitive to 79 different antibiotics and resistant to 12.  
 
 1.
 How many antibiotics is the strain predicted to be resistant to? And sensitive?
@@ -138,5 +141,3 @@ How many antibiotics is the strain predicted to be resistant to? And sensitive?
 Which mutation in the gene gyrA confers resistance to nalidixic acid and ciprofloxacin? And in the gene parC?
 3.
 Which mapping method uses ResFinder?
-4.
-Why is it important to evaluate the antibiotic resistance potential of a bacterial strain?
