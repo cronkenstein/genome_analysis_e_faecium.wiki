@@ -582,10 +582,73 @@ As mentioned in the [results](Genome-Analysis-of-E.-Faecium#assembly-evaluation-
 
 ## Annotation
 
+`prokka` provides several different types of genome annotations, ranging from the structural to functional. All structural features, such as `CDS` (Coding DNA Sequence) and `tRNA` should be relatively reliable as the start and stop codons are well known, and structural RNA sequences are well conserved. On the other hand, functional annotations are not quite as reliable, in particular 'hypothetical protein'. This is due to the fact that functions can change depending on regulatory factors or other changes in the organism's sequence as compared to the known genome of that species. It is reliant on how related the organism is to a reference. Additionally, 'hypothetical protein' is speculative by nature, and there is no known match in the `prokka` database. To better evaluate the actual quality of these annotations, a tool like `BUSCO` could be used to check for conserved genes or/and the addition of transcriptome alignment, where RNAseq can be aligned back to see what is being expressed by the organism.
 
+In total, `prokka` found 3208 features, most of them as 'hypothetical protein' at a count of 1371. 'hypothetical protein' indicates a sequence that has low similarity to other known sequences and is thus predicted as a protein. There is no experimental evidence yet to determine if the sequence does in fact code for a protein product. To increase the confidence that the sequence is coded for a protein, the use of prediction models such as AlphaFold could be utilised. These programs were designed to help identify functions of unknown sequences and produce possible structures when no experimental yet exists. 
+
+Unfortunately the authors Zhang et al did not mention in their paper the total number of features they found through their use of `prokka`. Similar annotations were found however, such as the expected feature of Vancomycin resistance protein (E745 is a Vancomycin resistant strain of *E. faecium*).  
 
 ## Mapping
 
+To determine the coverage and the mapping percentage of our alignments, we can use `samtools`. Below is an example command run to see the mapping percentage with an example output for one of the alignment BAMs produced:
+
+```
+samtools flagstat ./bams/serum/paired/trim_paired_ERR1797971.bam
+
+# Resulting output
+
+28112042 + 0 in total (QC-passed reads + QC-failed reads)
+28077320 + 0 primary
+0 + 0 secondary
+34722 + 0 supplementary
+0 + 0 duplicates
+0 + 0 primary duplicates
+27647324 + 0 mapped (98.35% : N/A)
+27612602 + 0 primary mapped (98.34% : N/A)
+28077320 + 0 paired in sequencing
+14038660 + 0 read1
+14038660 + 0 read2
+27075070 + 0 properly paired (96.43% : N/A)
+27610796 + 0 with itself and mate mapped
+1806 + 0 singletons (0.01% : N/A)
+6154 + 0 with mate mapped to a different chr
+2983 + 0 with mate mapped to a different chr (mapQ>=5)
+```
+All of the paired alignments showed similar stats with properly pairing back to the contigs hovering around 96%. Seeing 96% mapping back to the contigs is not all that surprising as this is the same E754 culture that the Denovo Assembly was produced from, the difference being strains growing in two different environments. It would be expected that the mapping is high.
+
+Additionally, the coverage of our alignments can be seen with the following:
+```
+samtools coverage ../bams/serum/paired/trim_paired_ERR1797971.bam
+#rname	startpos	endpos	numreads	covbases	coverage	meandepth	meanbaseq	meanmapq
+tig00000001	1	2775136	26544786	2671252	        96.2566	        754.469	        37.2	        59.2
+tig00000002	1	218569	410665	        214001	        97.91	        182.905	        37.3	        50.7
+tig00000003	1	28879	76623	        27715	        95.9694	        255.078	        37.6	        58.1
+tig00000004	1	14734	4843	        12682	        86.073	        31.9022	        37.4	        17.9
+tig00000005	1	40013	514159	        39381	        98.4205	        1250.01	        37.6	        50.5
+tig00000006	1	15016	9564	        14512	        96.6436	        62.3066	        37.5	        4.36
+tig00000007	1	16122	52982	        15923	        98.7657	        320.975	        37.9	        17.2
+tig00000009	1	24834	10821	        23541	        94.7934	        42.3138	        37.5	        24.6
+tig00000010	1	15455	15466	        14767	        95.5484	        91.887	        37.2	        3.18
+tig00000011	1	7042	7415	        6489	        92.1471	        97.2897	        37.1	        0
+```
+
+The differences in coverage can be attributed to the fact that RNAseq is dependent on expression levels, which is exactly what we are looking for. This is not to be unexpected at all. Replicates do not vary much throughout the read coverage.
+
 ## Read Counting
 
+##### Histogram Showing the Gene Counts
+
+![Gene Counts](https://github.com/cronkenstein/genome_analysis_e_faecium/blob/main/results/deseq/count_histogram.png)
+
+If we follow the general rule of thumb that normalised count of 10 and above as expression for a gene, then a fair amount of genes are expressed. There are tons that are not however and this can be seen by the enormous bar at x=0.
+
 ## Expression Analysis
+
+The overall expression levels far exceed that that was found in the original paper, where Zhang et al found 860 genes as highly expressed, in this analysis over 3,000 were. Upstream to the deseq2 analysis it was found that a lot of the RNAseq reads are duplicated and overrepresented. It is likely that this is causing our gene count to be given to much weight and thus deseq believes the genes are highly expressed when they may not actually be. 
+
+The samples were found to cluster closely based on their environment. This is obvious based on the heat map where the three rich media samples all express genes similarly to one another as well as how the serum based samples do the same within their group. More detail on the heat map is discussed in [results](Genome-Analysis-of-E.-Faecium#gene-expression-analysis-results).
+
+To manage the data, all of the samples were added together to a single deseq htseq-count table and from there one of the first steps was to normalise the values. This is done with deseq2's own normalisation function. The normalisation is important, particularly for visualisation.
+
+To better the statistical power of the expression analysis, better denoising of the RNAseq reads would be preferred, especially where there is simply too much duplication and over representation. In general, replication also helps with statistical power.
+
